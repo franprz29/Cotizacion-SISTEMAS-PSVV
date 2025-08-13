@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Cotización - Sistemas PSVV</title>
+    <!-- Incluye el CDN de Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'psvv-blue': '#1a73e8', // Un azul para el tema de la marca
+                        'psvv-gray': '#f1f3f4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* Estilos adicionales para un aspecto más pulido */
+        .shadow-psvv {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-psvv-gray flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-lg">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Solicitud de Cotización</h1>
+        <p class="text-center text-gray-600 mb-8">Por favor, completa los siguientes datos para recibir una cotización de Sistemas PSVV.</p>
+
+        <form id="cotizacion-form" class="space-y-6">
+            <!-- Nombre -->
+            <div>
+                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required
+                       class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:ring-psvv-blue focus:border-psvv-blue sm:text-sm">
+            </div>
+            
+            <!-- Teléfono de Contacto -->
+            <div>
+                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">Teléfono de Contacto</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 55 1234 5678" required
+                       class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:ring-psvv-blue focus:border-psvv-blue sm:text-sm">
+            </div>
+
+            <!-- Dirección -->
+            <div>
+                <label for="direccion" class="block text-sm font-medium text-gray-700 mb-1">Dirección</label>
+                <textarea id="direccion" name="direccion" rows="3" placeholder="Ingresa tu dirección completa" required
+                          class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:ring-psvv-blue focus:border-psvv-blue sm:text-sm"></textarea>
+            </div>
+
+            <!-- Sistema a Contratar -->
+            <div>
+                <label for="sistema" class="block text-sm font-medium text-gray-700 mb-1">Sistema a Contratar</label>
+                <select id="sistema" name="sistema" required
+                        class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:ring-psvv-blue focus:border-psvv-blue sm:text-sm">
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="camaras-cctv">Cámaras CCTV</option>
+                    <option value="alarmas">Alarmas de Seguridad</option>
+                    <option value="controles-acceso">Controles de Acceso</option>
+                    <option value="cerca-electrica">Cerca Eléctrica</option>
+                    <option value="otro">Otro (Especificar en mensaje)</option>
+                </select>
+            </div>
+
+            <!-- Servicio Solicitado -->
+            <div>
+                <label for="servicio" class="block text-sm font-medium text-gray-700 mb-1">Servicio Solicitado</label>
+                <select id="servicio" name="servicio" required
+                        class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:ring-psvv-blue focus:border-psvv-blue sm:text-sm">
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="instalacion">Instalación</option>
+                    <option value="mantenimiento">Mantenimiento</option>
+                </select>
+            </div>
+            
+            <button type="submit"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-green-500 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors duration-200">
+                Enviar Solicitud por WhatsApp
+            </button>
+        </form>
+
+        <!-- Mensaje de confirmación/error (oculto por defecto) -->
+        <div id="status-message" class="mt-4 p-3 text-center rounded-md hidden"></div>
+
+    </div>
+
+    <script>
+        // Obtén el formulario y el botón
+        const form = document.getElementById('cotizacion-form');
+        const statusMessage = document.getElementById('status-message');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Previene el envío estándar del formulario
+
+            // Reemplaza '5215512345678' con tu número de WhatsApp real, incluyendo el código de país.
+            const whatsappNumber = '5214425677568'; 
+            
+            // Obtén los valores del formulario
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const direccion = document.getElementById('direccion').value.trim();
+            const sistema = document.getElementById('sistema').value;
+            const servicio = document.getElementById('servicio').value;
+
+            // Validación simple
+            if (!nombre || !telefono || !direccion || !sistema || !servicio) {
+                statusMessage.textContent = 'Por favor, completa todos los campos.';
+                statusMessage.className = 'mt-4 p-3 text-center bg-red-100 text-red-700 rounded-md block';
+                return;
+            }
+
+            // Construye el mensaje para WhatsApp
+            const message = `
+*Nueva solicitud de cotización para Sistemas PSVV*
+*Datos del cliente:*
+- *Nombre:* ${nombre}
+- *Teléfono:* ${telefono}
+- *Dirección:* ${direccion}
+
+*Detalles del servicio:*
+- *Sistema a contratar:* ${sistema}
+- *Servicio solicitado:* ${servicio}
+            `;
+            
+            // Codifica el mensaje para que sea seguro en la URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Crea el enlace de WhatsApp
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Abre WhatsApp en una nueva pestaña
+            window.open(whatsappUrl, '_blank');
+
+            // Muestra un mensaje de éxito
+            statusMessage.textContent = '¡Solicitud enviada! Se abrirá WhatsApp para que completes el envío.';
+            statusMessage.className = 'mt-4 p-3 text-center bg-green-100 text-green-700 rounded-md block';
+
+            // Opcionalmente, puedes resetear el formulario después de un breve retraso
+            setTimeout(() => {
+                form.reset();
+                statusMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
